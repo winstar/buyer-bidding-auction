@@ -1,8 +1,3 @@
-
-
-
-
-
 class BidRequest:
     serialVersionUID = -3012027079030559912
     def __init__(self):
