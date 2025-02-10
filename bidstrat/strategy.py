@@ -287,10 +287,11 @@ def choose_init_base_bid(config):
     Raises:
         FileNotFoundError: If the LIN result file is not found.
     """
-    base_bid_path = os.path.join('../lin/result/ipinyou/{}/normal/test'.format(config['campaign_id']),
+    base_bid_path = os.path.join('utils/results/{}/normal/test'.format(config['campaign_id']),
                                  'test_bid_log.csv')
     if not os.path.exists(base_bid_path):
         raise FileNotFoundError('Run LIN first before you train FAB')
+    
     data = pd.read_csv(base_bid_path)
     base_bid = data[data['budget_prop'] == config['budget_para']].iloc[0]['base_bid']
     avg_pctr = data[data['budget_prop'] == config['budget_para']].iloc[0]['average_pctr']
