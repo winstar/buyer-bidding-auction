@@ -299,13 +299,13 @@ if __name__ == '__main__':
     log_dirs = [args.save_log_dir, args.save_log_dir + args.campaign_id]
     for log_dir in log_dirs:
         if not os.path.exists(log_dir):
-            os.mkdir(log_dir)
+            os.makedirs(log_dir)
 
     # Create model log address
     param_dirs = [args.save_param_dir, args.save_param_dir + args.campaign_id]
     for param_dir in param_dirs:
         if not os.path.exists(param_dir):
-            os.mkdir(param_dir)
+            os.makedirs(param_dir)
 
     # Set random number seed
     setup_seed(args.seed)
