@@ -16,6 +16,22 @@ This repository contains the code for Adobe DevCraft 2025. The project is struct
 - **bidstrat/**: Contains strategy scripts.
   - `strategy.py`: Uses the previous outputs to compute the bidding price values using the RL approach known as FAB (Feedback-Aware Bidding).
 
+## Data Structure
+The data used in this project is stored in the `data` folder. The data is organized as:
+
+```
+data/
+└─ ipinyou/
+   ├── 1458/
+   │   ├── train.log.txt
+   │   ├── train.yzx.txt
+   │   ├── test.log.txt
+   │   ├── test.yzx.txt
+   │   └── featindex.txt
+   └── 3358/
+       └── ...
+```
+
 ## How to Run
 
 ### Pre-requisites
