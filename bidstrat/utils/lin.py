@@ -262,12 +262,13 @@ if __name__ == '__main__':
 
     camp = config['campaign_id']
 
-    config['train_data_path'] = os.path.join(config['data'], config['dataset'], camp, config['train_data'])
-    config['test_data_path'] = os.path.join(config['data'], config['dataset'], camp, config['test_data'])
+    config['train_data_path'] = os.path.join(config['data_path'], config['dataset_type'], camp, config['predictions_path'], config['train_data'])
+    config['test_data_path'] = os.path.join(config['data_path'], config['dataset_type'], camp, config['predictions_path'], config['test_data'])
 
-    config['result_path'] = os.path.join(config['result'], config['dataset'], camp, config['train_type'])
-    config['train_log_path'] = os.path.join(config['result_path'], 'train')
-    config['test_log_path'] = os.path.join(config['result_path'], 'test')
+    result_path = os.path.join(config['result_path'], config['dataset_type'], camp, config['train_type'])
+
+    config['train_log_path'] = os.path.join(result_path, 'train')
+    config['test_log_path'] = os.path.join(result_path, 'test')
 
     if not os.path.exists(config['train_log_path']):
         os.makedirs(config['train_log_path'])
