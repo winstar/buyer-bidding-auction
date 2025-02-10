@@ -1,5 +1,6 @@
 bidstrat/__pycache__/
 bidstrat/logs/
+bidstrat/results/
 ctr/__pycache__/
 ctr/logs/
 ctr/results/
