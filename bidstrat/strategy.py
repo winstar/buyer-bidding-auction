@@ -220,7 +220,7 @@ def get_dataset(args):
             - budget (list): A list of daily budgets.
     """
     # Data address
-    data_path = os.path.join(args.data_path + args.dataset_name, args.campaign_id)
+    data_path = os.path.join(args.data_path + args.dataset_type, args.campaign_id)
 
     # Get data
     train_data_df = pd.read_csv(os.path.join(data_path, 'train.bid.lin.csv'))
