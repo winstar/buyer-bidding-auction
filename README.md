@@ -14,7 +14,7 @@ This repository contains the code for Adobe DevCraft 2025. The project is struct
   - `lin.py`: Computes the initial base bid and average predicted CTR (pCTR) values.
   
 - **bidstrat/**: Contains strategy scripts.
-  - `strategy.py`: Uses the previous outputs to compute the bidding price values.
+  - `strategy.py`: Uses the previous outputs to compute the bidding price values using the RL approach known as FAB (Feedback-Aware Bidding).
 
 ## How to Run
 
@@ -30,6 +30,14 @@ This repository contains the code for Adobe DevCraft 2025. The project is struct
 
 
 ### Procedure
+Follow these steps to run the code:
+
+0. **Installing Dependencies**
+
+   Install the required Python packages using pip:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 1. **Compute Click-Through Rate (CTR)**
 
