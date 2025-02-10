@@ -27,7 +27,7 @@ def init_parser():
     parser.add_argument('--campaign_id', default='1458/', help='1458, 3358, 3386, 3427, 3476')
     parser.add_argument('--predictions_path', default='predictions/')
     parser.add_argument('--save_log_dir', default='logs/')
-    parser.add_argument('--result_path', type=str, default='result/')
+    parser.add_argument('--result_path', type=str, default='results/')
 
     # Training parameters
     parser.add_argument('--episodes', type=int, default=5)
