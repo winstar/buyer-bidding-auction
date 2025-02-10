@@ -1,2 +1,5 @@
 data/
-
+ctr/__pycache__/
+ctr/logs/
+ctr/results/
+ctr/utils/__pycache__/
