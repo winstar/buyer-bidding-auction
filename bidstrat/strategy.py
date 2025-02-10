@@ -346,10 +346,11 @@ if __name__ == '__main__':
     stream_handler = logging.StreamHandler(sys.stdout)
     stream_handler.setLevel(logging.INFO)
     logger.addHandler(stream_handler)
+
     # Prediction result storage folder location FAB
     result_path = os.path.join(args.result_path, args.campaign_id)
     if not os.path.exists(result_path):
-        os.mkdir(result_path)
+        os.makedirs(result_path, exist_ok=True)
 
     device = torch.device(args.device)  # Specify running device
 
