@@ -28,7 +28,7 @@ def init_parser():
     parser.add_argument('--save_log_dir', default='logs/')
     parser.add_argument('--result_path', type=str, default='results/')
     parser.add_argument('--save_param_dir', default='checkpoints/')
-    parser.add_argument('--load_checkpoint', type=str, default=None, help='Path to the checkpoint directory to load the model from')
+    parser.add_argument('--load_checkpoint', type=str, default='results/1458/checkpoints', help='Path to the checkpoint directory to load the model from')
 
     # Training parameters
     parser.add_argument('--episodes', type=int, default=25)
