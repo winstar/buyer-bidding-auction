@@ -540,8 +540,8 @@ class TD3_Model():
             ISweights
             * (
                 F.mse_loss(q1, q_target, reduction='none') + F.mse_loss(q2, q_target, reduction='none')
-            ).mean()
-        )
+            )
+        ).mean()
 
         # critic_loss = F.mse_loss(q1, q_target) + F.mse_loss(q2, q_target)
 
