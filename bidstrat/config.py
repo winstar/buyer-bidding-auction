@@ -27,9 +27,11 @@ def init_parser():
     parser.add_argument('--predictions_path', default='predictions/')
     parser.add_argument('--save_log_dir', default='logs/')
     parser.add_argument('--result_path', type=str, default='results/')
+    parser.add_argument('--save_param_dir', default='checkpoints/')
+    parser.add_argument('--load_checkpoint', type=str, default=None, help='Path to the checkpoint directory to load the model from')
 
     # Training parameters
-    parser.add_argument('--episodes', type=int, default=5)
+    parser.add_argument('--episodes', type=int, default=25)
     parser.add_argument('--model_name', default='FAB')
     parser.add_argument('--lr_A', type=float, default=3e-4)  # Learning rate for Agent
     parser.add_argument('--lr_C', type=float, default=3e-4)  # Learning rate for Critic
