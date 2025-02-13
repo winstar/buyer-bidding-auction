@@ -262,8 +262,8 @@ if __name__ == '__main__':
 
     camp = config['campaign_id']
 
-    config['train_data_path'] = os.path.join(config['data_path'], config['dataset_type'], camp, config['predictions_path'], config['train_data'])
-    config['test_data_path'] = os.path.join(config['data_path'], config['dataset_type'], camp, config['predictions_path'], config['test_data'])
+    config['train_data_path'] = os.path.join(config['data_path'], camp, config['predictions_path'], config['train_data'])
+    config['test_data_path'] = os.path.join(config['data_path'], camp, config['predictions_path'], config['test_data'])
 
     result_path = os.path.join(config['result_path'], camp, config['train_type'])
 
