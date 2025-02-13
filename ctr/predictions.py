@@ -74,7 +74,7 @@ if __name__ == '__main__':
             '24_time_fraction': test_data[:, 2].tolist(),
             }
     # Save the data in different formats for different bidding strategies
-    save_path = os.path.join(args.data_path, args.dataset_type, args.campaign_id, args.predictions_path)
+    save_path = os.path.join(args.data_path, args.campaign_id, args.predictions_path)
     
     if not os.path.exists(save_path):
         os.mkdir(save_path)
