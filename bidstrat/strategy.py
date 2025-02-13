@@ -205,6 +205,38 @@ def get_model(args, device):
 
     return RL_model
 
+def save_model(model, path):
+    """Saves the model's state dictionary to a file.
+
+    Args:
+        model (TD3_Model): The TD3 model to save.
+        path (str): The file path to save the model to.
+    """
+    torch.save(model.Actor.state_dict(), os.path.join(path, "actor.pth"))
+    torch.save(model.Critic.state_dict(), os.path.join(path, "critic.pth"))
+    torch.save(model.Actor_.state_dict(), os.path.join(path, "actor_target.pth"))
+    torch.save(model.Critic_.state_dict(), os.path.join(path, "critic_target.pth"))
+    torch.save(model.optimizer_a.state_dict(), os.path.join(path, "optimizer_a.pth"))
+    torch.save(model.optimizer_c.state_dict(), os.path.join(path, "optimizer_c.pth"))
+
+
+def load_model(model, path):
+    """Loads the model's state dictionary from a file.
+
+    Args:
+        model (TD3_Model): The TD3 model to load the state into.
+        path (str): The file path to load the model from.
+    """
+    model.Actor.load_state_dict(torch.load(os.path.join(path, "actor.pth")))
+    model.Critic.load_state_dict(torch.load(os.path.join(path, "critic.pth")))
+    model.Actor_.load_state_dict(torch.load(os.path.join(path, "actor_target.pth")))
+    model.Critic_.load_state_dict(torch.load(os.path.join(path, "critic_target.pth")))
+    model.optimizer_a.load_state_dict(torch.load(os.path.join(path, "optimizer_a.pth")))
+    model.optimizer_c.load_state_dict(torch.load(os.path.join(path, "optimizer_c.pth")))
+    model.Actor.train()
+    model.Critic.train()
+    model.Actor_.train()
+    model.Critic_.train()
 
 def get_dataset(args):
     """
@@ -353,6 +385,11 @@ if __name__ == '__main__':
     if not os.path.exists(result_path):
         os.makedirs(result_path, exist_ok=True)
 
+    # Add a checkpoint path
+    checkpoint_path = os.path.join(result_path, args.save_param_dir)
+    if not os.path.exists(checkpoint_path):
+        os.makedirs(checkpoint_path, exist_ok=True)
+
     device = torch.device(args.device)  # Specify running device
 
     logger.info(args.campaign_id)
@@ -361,6 +398,14 @@ if __name__ == '__main__':
 
     # Generate TD3 instance
     rl_model = get_model(args, device)
+
+    # Load the model if a checkpoint path is provided
+    if args.load_checkpoint:
+        logger.info(f'Loading model from checkpoint: {args.load_checkpoint}')
+        load_model(rl_model, args.load_checkpoint)
+    else:
+        logger.info('Training a new model')
+
     B = [b / args.budget_para for b in budget]
 
     avg_ctr, hb_base = choose_init_base_bid(vars(args))
@@ -495,6 +540,9 @@ if __name__ == '__main__':
         ep_test_records.append([ep] + test_records + [test_rewards])
         ep_test_actions.append(test_actions)
         print(ep, 'test', test_records, test_rewards)
+
+        save_model(rl_model, checkpoint_path)
+        logger.info(f'Model saved at episode {ep}')
 
     train_record_df = pd.DataFrame(data=ep_train_records,
                                    columns=['ep', 'clks', 'real_clks', 'pctrs', 'real_pctrs', 'bids', 'imps', 'cost',
