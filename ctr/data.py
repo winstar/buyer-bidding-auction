@@ -270,7 +270,6 @@ def to_libsvm_encode(datapath, time_frac_dict):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--data_path', default='../data/')
-    parser.add_argument('--dataset_type', default='train/', help='train or test')
     parser.add_argument('--campaign_id', default='1458/', help='e.g. 1458')
     parser.add_argument('--is_to_csv', default=True)
 
@@ -278,7 +277,7 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
     print("Dataset：" + args.campaign_id)
-    data_path = os.path.join(args.data_path, args.dataset_type, args.campaign_id)
+    data_path = os.path.join(args.data_path, args.campaign_id)
 
     # Time is divided into 96 segments, one every 15 minutes
     time_frac_dict = {}  # Time segment dictionary
