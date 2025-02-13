@@ -23,7 +23,6 @@ def init_parser():
 
     # Data and file paths
     parser.add_argument('--data_path', default='../data/')
-    parser.add_argument('--dataset_type', default='train/', help='train or test')
     parser.add_argument('--campaign_id', default='1458/', help='1458, 3358, 3386, 3427, 3476')
     parser.add_argument('--predictions_path', default='predictions/')
     parser.add_argument('--save_log_dir', default='logs/')
