@@ -60,7 +60,7 @@ def get_dataset(args):
     Returns:
         tuple: Train, validation, test data, field numbers, and feature numbers.
     """
-    data_path = args.data_path + args.dataset_type + args.campaign_id
+    data_path = args.data_path + args.campaign_id
 
     # click + winning price + hour + time_fraction + timestamp
     train_data = pd.read_csv(os.path.join(data_path, 'train.bid.txt'), header=None).values
@@ -373,9 +373,3 @@ if __name__ == '__main__':
             day_aucs = [[final_auc]]
             day_aucs_df = pd.DataFrame(data=day_aucs)
             day_aucs_df.to_csv(os.path.join(submission_path, key + '_auc.csv'), header=None)
-
-            if args.dataset_type == 'train/':
-                logger.info('Model {}, dataset {}, campain {}, test auc {}\n'.format(key, args.dataset_type,
-                                                                                     args.campaign_id, final_auc))
-            else:
-                logger.info('Model {}, dataset {}, test auc {}\n'.format(key, args.dataset_type, final_auc))
