@@ -1,7 +1,4 @@
-
-![Banner](images/adobe-devcraft.png)
-
-This repository contains the code for Adobe DevCraft 2025. The project is structured into several parts that together compute click-through rates (CTR), base bid values, and final bidding prices for a DSP setting.
+The project is structured into several parts that together compute click-through rates (CTR), base bid values, and final bidding prices for a DSP setting.
 
 ## Project Structure
 
